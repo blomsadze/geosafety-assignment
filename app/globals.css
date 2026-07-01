@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-primary: #0f172a; /* Dark background */
+  --color-brand-secondary: #60a5fa; /* Light blue accent */
+  --color-brand-accent: #fbbf24; /* Amber accent */
+
+  /* Dark mode semantic status colors */
+  --color-status-matched-bg: #064e3b;
+  --color-status-matched-text: #6ee7b7;
+  --color-status-matched-border: #10b981;
+
+  --color-status-unmatched-bg: #7f1d1d;
+  --color-status-unmatched-text: #fca5a5;
+  --color-status-unmatched-border: #f87171;
+
+  --color-status-ignored-bg: #1e293b;
+  --color-status-ignored-text: #cbd5e1;
+  --color-status-ignored-border: #64748b;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0f172a;
+  --foreground: #f1f5f9;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-slate-950 text-slate-50;
+}
+
+/* Dark mode card styling */
+.card {
+  @apply bg-slate-900 border-slate-800;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Tabular numbers utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page-level hero gradient — avoids inline style in JSX */
+.bg-radial-hero {
+  background-image: radial-gradient(ellipse at 60% 0%, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
 }
