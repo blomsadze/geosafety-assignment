@@ -1,40 +1,3 @@
-## Quickstart
-
-```bash
-git clone <repo-url>
-cd geosafety-assignment
-npm install
-cp .env.example .env.local
-npm run dev
-```
-
-Open [http://localhost:3000]
-
-## Environment Variables
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_yourkey
-```
-
-## Database Seeds
-
-Run these in order in the Supabase SQL Editor:
-
-1. **`seed_schema.sql`** — creates tables, indexes, adds 15 companies and 18 contracts
-2. **`seed_transactions.sql`** — inserts 89 bank transactions across April–June 2026 (all start as `unmatched`)
-
-The seed data includes edge cases: partial payments, prepayments, duplicate transfers, sender name variations with the same INN, and 12 transactions from unknown senders.
-
-## Scripts
-
-```bash
-npm run dev          # development server
-npm run build        # production build
-npm run type-check   # TypeScript check (no emit)
-npm run lint         # ESLint
-```
-
 # გადახდების შედარების დეშბორდი
 
 A production-ready financial reconciliation dashboard built for the GeoSafety technical assignment. The app automates matching incoming bank transactions (mocked from the Bank of Georgia API format) against active service contracts, then provides a real-time reconciliation view per company.
@@ -61,6 +24,43 @@ A production-ready financial reconciliation dashboard built for the GeoSafety te
 - **Real-time cache invalidation** — TanStack Query invalidates `["transactions"]` after auto-match and manual status changes
 - **CSV export** — reconciliation summary download with BOM for Georgian character support
 - **Premium dark UI** — glass-morphism cards, gradient stat cards with colored glow, animated entrance and hover effects
+
+## Quickstart
+
+```bash
+git clone https://github.com/blomsadze/geosafety-assignment.git
+cd geosafety-assignment
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000)
+
+## Environment Variables
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_yourkey
+```
+
+## Database Seeds
+
+Run these in order in the Supabase SQL Editor:
+
+1. **`seed_schema.sql`** — creates tables, indexes, adds 15 companies and 18 contracts
+2. **`seed_transactions.sql`** — inserts 89 bank transactions across April–June 2026 (all start as `unmatched`)
+
+The seed data includes edge cases: partial payments, prepayments, duplicate transfers, sender name variations with the same INN, and 12 transactions from unknown senders.
+
+## Scripts
+
+```bash
+npm run dev          # development server
+npm run build        # production build
+npm run type-check   # TypeScript check (no emit)
+npm run lint         # ESLint
+```
 
 ## Architecture & Key Decisions
 
